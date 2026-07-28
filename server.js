@@ -32,10 +32,10 @@ app.get("/health", (_req, res) => {
 })
 
 // Mount application routes
-app.use("/api/products", productRouter);
-app.use("/api/reviews", reviewRouter);
-app.use("/api/ratings", ratingRouter);
-app.use("/api/favorites", favoriteRouter);
+app.use("/api/v1/products", productRouter);
+app.use("/api/v1/reviews", reviewRouter);
+app.use("/api/v1/ratings", ratingRouter);
+app.use("/api/v1/favorites", favoriteRouter);
 
 // Catch-all for undefined routes
 app.all("/{*splat}", (req, _res, next) => {
