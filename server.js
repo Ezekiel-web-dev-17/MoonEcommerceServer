@@ -5,6 +5,11 @@ import helmet from "helmet";
 import errorMiddleware, { AppError } from "./middlewares/error.midleware.js";
 import rateLimit from "express-rate-limit";
 
+import productRouter from "./routes/product.route.js";
+import reviewRouter from "./routes/review.route.js";
+import ratingRouter from "./routes/rating.route.js";
+import favoriteRouter from "./routes/favorite.route.js";
+
 const app = express();
 
 app.use(express.json());
@@ -26,7 +31,11 @@ app.get("/health", (_req, res) => {
     res.send({ success: true, date: new Date().toLocaleString() })
 })
 
-// --- Routes will go here ---
+// Mount application routes
+app.use("/api/products", productRouter);
+app.use("/api/reviews", reviewRouter);
+app.use("/api/ratings", ratingRouter);
+app.use("/api/favorites", favoriteRouter);
 
 // Catch-all for undefined routes
 app.all("/{*splat}", (req, _res, next) => {

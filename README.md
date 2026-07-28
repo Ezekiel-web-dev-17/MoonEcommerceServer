@@ -80,4 +80,3 @@ moon-ecommerce-server/
 ## License
 
 ISC
-# MoonEcommerceServer
