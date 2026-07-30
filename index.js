@@ -5,6 +5,10 @@ import { seedDatabase } from "./config/seed.js";
 
 const startServer = async () => {
     try {
+        if (!MONGO_URI) {
+            throw new Error("MONGO_URI environment variable is missing. Please set MONGO_URI in your environment variables.");
+        }
+
         await mongoose.connect(MONGO_URI);
         console.log("Database connected");
 
@@ -12,8 +16,9 @@ const startServer = async () => {
             await seedDatabase();
         }
 
-        app.listen(PORT, () => {
-            console.log(`Server running at http://localhost:${PORT}`);
+        const port = PORT || 5000;
+        app.listen(port, () => {
+            console.log(`Server running at http://localhost:${port}`);
         });
     } catch (err) {
         console.error("Error starting server:", err.message);
