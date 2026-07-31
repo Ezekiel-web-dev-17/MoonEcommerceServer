@@ -6,9 +6,11 @@ import {
     getProductById,
     getSimilarProducts,
     createProduct,
-    updateProduct
+    updateProduct,
+    deleteProduct
 } from "../controllers/product.controller.js";
 import { uploadProductImages } from "../middlewares/upload.middleware.js";
+import { userAuth, adminAuth } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
 
@@ -17,7 +19,8 @@ router.get("/new-arrivals", newArrivals);
 router.post("/filter", filterProducts);
 router.get("/:id", getProductById);
 router.get("/:id/similar", getSimilarProducts);
-router.post("/", uploadProductImages, createProduct);
-router.patch("/:id", uploadProductImages, updateProduct);
+router.post("/", userAuth, adminAuth, uploadProductImages, createProduct);
+router.patch("/:id", userAuth, adminAuth, uploadProductImages, updateProduct);
+router.delete("/:id", userAuth, adminAuth, deleteProduct);
 
 export default router;

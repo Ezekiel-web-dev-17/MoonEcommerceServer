@@ -3,10 +3,11 @@ import {
     createRating,
     deleteRating
 } from "../controllers/rating.controller.js";
+import { userAuth } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
 
-router.post("/:productId", createRating);
-router.delete("/:ratingId", deleteRating);
+router.post("/:productId", userAuth, createRating);
+router.delete("/:ratingId", userAuth, deleteRating);
 
 export default router;

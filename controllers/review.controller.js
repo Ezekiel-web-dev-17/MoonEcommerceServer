@@ -61,8 +61,11 @@ export const deleteReview = async (req, res, next) => {
             return res.status(404).json({ message: "Review not found" });
         }
 
-        if (review.userId.toString() !== userId.toString()) {
-            return res.status(403).json({ message: "Unauthorized" });
+        const isOwner = review.userId.toString() === userId.toString();
+        const isAdmin = req.user.role === "admin";
+
+        if (!isOwner && !isAdmin) {
+            return res.status(403).json({ message: "Forbidden: You do not have permission to delete this review." });
         }
 
         const productId = review.productId;

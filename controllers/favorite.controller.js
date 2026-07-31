@@ -64,8 +64,11 @@ export const deleteFavorite = async (req, res, next) => {
             return res.status(404).json({ message: "Favorite not found" });
         }
 
-        if (favorite.userId.toString() !== userId.toString()) {
-            return res.status(403).json({ message: "Unauthorized" });
+        const isOwner = favorite.userId.toString() === userId.toString();
+        const isAdmin = req.user.role === "admin";
+
+        if (!isOwner && !isAdmin) {
+            return res.status(403).json({ message: "Forbidden: You do not have permission to delete this favorite." });
         }
 
         await favorite.deleteOne();
