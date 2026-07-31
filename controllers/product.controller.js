@@ -270,3 +270,24 @@ export const updateProduct = async (req, res, next) => {
         next(error);
     }
 };
+
+export const deleteProduct = async (req, res, next) => {
+    try {
+        const { id } = req.params;
+        const product = await Product.findById(id);
+
+        if (!product) {
+            return res.status(404).json({ message: "Product not found" });
+        }
+
+        if (product.dimension) {
+            await Dimension.findByIdAndDelete(product.dimension);
+        }
+
+        await product.deleteOne();
+
+        res.status(200).json({ message: "Product deleted successfully" });
+    } catch (error) {
+        next(error);
+    }
+};

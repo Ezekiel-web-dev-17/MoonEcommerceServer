@@ -19,6 +19,11 @@ const userSchema = new Schema(
       minlength: [6, "Minimum Password length is 6"],
       required: [true, "Password is Required"],
     },
+    role: {
+      type: String,
+      enum: ["user", "admin"],
+      default: "user",
+    },
   },
   { timestamps: true },
 );
